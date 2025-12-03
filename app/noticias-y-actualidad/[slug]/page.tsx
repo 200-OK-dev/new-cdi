@@ -93,10 +93,28 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
 
         <Separator className="mb-8" />
 
+        {/* YouTube Video (if exists) */}
+        {news.youtubeId && (
+          <div className="mb-8">
+            <div className="aspect-video w-full">
+              <iframe
+                width="100%"
+                height="100%"
+                src={`https://www.youtube.com/embed/${news.youtubeId}`}
+                title="Video de YouTube"
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                className="rounded-lg"
+              ></iframe>
+            </div>
+          </div>
+        )}
+
         {/* Article Content */}
-        <NewsContentRenderer 
-          content={news.content} 
-          className="mb-8" 
+        <NewsContentRenderer
+          content={news.content}
+          className="mb-8"
         />
 
         {/* Share Buttons - Now below content */}

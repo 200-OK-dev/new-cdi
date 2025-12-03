@@ -8,13 +8,19 @@ const nextConfig: NextConfig = {
     '192.168.100.*'
   ],
   images: {
-    domains: ['res.cloudinary.com'],
+    domains: ['res.cloudinary.com', 'cdi.cdiacademia.com'],
     remotePatterns: [
       {
         protocol: 'https',
         hostname: 'res.cloudinary.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'cdi.cdiacademia.com',
+        port: '',
+        pathname: '/wp-content/uploads/**',
       },
     ],
   },

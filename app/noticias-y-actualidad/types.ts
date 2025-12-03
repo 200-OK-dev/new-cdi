@@ -13,4 +13,6 @@ export interface NewsItem {
   tags: string[]
   relatedNews?: string[]
   featured?: boolean
+  youtubeId?: string
+  videoYoutube?: string
 }

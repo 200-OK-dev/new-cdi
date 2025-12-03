@@ -48,6 +48,14 @@ export function NavFullWidth() {
 
         {/* Controles a la derecha */}
         <div className="flex items-center space-x-2">
+          <Link
+              href="https://www.cdiacademia.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden md:flex px-4 py-1.5 bg-purple-500 text-white rounded-full font-bold text-sm hover:bg-purple-600 transition-colors shadow-lg"
+            >
+              CDI AcademIA
+            </Link>
           <ThemeSwitcher />
           <button
             className="md:hidden p-2 rounded focus:outline-none focus:ring-2 focus:ring-primary"
@@ -90,7 +98,16 @@ export function NavFullWidth() {
                 >
                   {link.label}
                 </Link>
+                
               ))}
+              <Link
+              href="https://www.cdiacademia.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-4 py-1.5 bg-purple-500 text-white rounded-full font-bold text-sm hover:bg-purple-600 transition-colors shadow-lg"
+            >
+              CDI AcademIA
+            </Link>
             </nav>
           </div>
         </div>

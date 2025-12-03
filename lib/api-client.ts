@@ -1,4 +1,4 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://cmsexpress.onrender.com'
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://cdi.cdiacademia.com/wp-json/cdi/v1'
 
 export interface CMSNewsItem {
   id: string
@@ -44,9 +44,8 @@ export class ApiClient {
         ? { next: { revalidate: 180 } } // 3 minutos de cache
         : { next: { revalidate: 0 } }  // Sin cache
 
-      const url = featured !== undefined
-        ? `${this.baseURL}/api/news?featured=${featured}`
-        : `${this.baseURL}/api/news`
+      // WordPress endpoint: /wp-json/cdi/v1/news
+      const url = `${this.baseURL}/news`
 
       const response = await fetch(url, {
         ...cacheConfig,
@@ -56,15 +55,21 @@ export class ApiClient {
       })
 
       if (!response.ok) {
-        console.warn(`API fetch failed: ${response.status}`)
+        console.warn(`WordPress API fetch failed: ${response.status}`)
         return []
       }
 
       const data = await response.json()
-      console.log(`📡 CMS fetch completado: ${data.length} noticias${featured ? ' destacadas' : ''}`)
-      return data
+
+      // Si se solicitan solo featured, filtrar en el cliente
+      const filteredData = featured !== undefined
+        ? data.filter((item: CMSNewsItem) => item.featured === featured)
+        : data
+
+      console.log(`📡 WordPress fetch completado: ${filteredData.length} noticias${featured ? ' destacadas' : ''}`)
+      return filteredData
     } catch (error) {
-      console.error('Error fetching news from CMS:', error)
+      console.error('Error fetching news from WordPress:', error)
       return []
     }
   }
